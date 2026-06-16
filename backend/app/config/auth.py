@@ -1,0 +1,5 @@
+import os
+
+JWT_SECRET = os.environ.get('JWT_SECRET', 'CHANGE_THIS_SECRET')
+JWT_ALGORITHM = 'HS256'
+JWT_EXP_DELTA_SECONDS = 60 * 60 * 24  # 1 day

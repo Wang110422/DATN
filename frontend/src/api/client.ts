@@ -1,0 +1,30 @@
+import axios, { AxiosError, type AxiosInstance } from "axios";
+
+/**
+ * Axios instance dùng chung. Backend chỉ cần set VITE_API_BASE_URL trong .env
+ * và toàn bộ request sẽ trỏ về đó.
+ *
+ * VD .env:
+ *   VITE_API_BASE_URL=https://api.example.com
+ */
+export const apiClient: AxiosInstance = axios.create({
+  baseURL: "http://127.0.0.1:5000/api",
+  timeout: 15000,
+  headers: { "Content-Type": "application/json" },
+});
+
+// Optional: gắn token nếu có
+apiClient.interceptors.request.use((config) => {
+  const token = localStorage.getItem("auth_token");
+  if (token) config.headers.Authorization = `Bearer ${token}`;
+  return config;
+});
+
+apiClient.interceptors.response.use(
+  (res) => res,
+  (err: AxiosError) => {
+    // eslint-disable-next-line no-console
+    console.error("[API ERROR]", err.config?.url, err.response?.status, err.message);
+    return Promise.reject(err);
+  },
+);
